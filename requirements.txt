@@ -1,0 +1,14 @@
+pandas
+scikit-learn
+datasets
+pandera
+dvc
+mlflow
+dagshub
+fastapi
+uvicorn
+pydantic
+pytest
+httpx
+ruff
+streamlit
