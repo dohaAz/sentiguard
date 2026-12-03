@@ -1,0 +1,11 @@
+stages:
+  split:
+    cmd: python -m src.data.split
+    deps:
+      - src/data/split.py
+    params:
+      - data
+    outs:
+      - data/lots
+      - data/test_fixe.parquet
+      - data/reserve.parquet
