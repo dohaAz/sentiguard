@@ -1,0 +1,29 @@
+schema: '2.0'
+stages:
+  split:
+    cmd: python -m src.data.split
+    deps:
+    - path: src/data/split.py
+      hash: md5
+      md5: 3a14c886f7d628bae4d0a0adcbbf8508
+      size: 1106
+    params:
+      params.yaml:
+        data:
+          seed: 42
+          n_lots: 8
+          holdout_ratio: 0.2
+    outs:
+    - path: data/lots
+      hash: md5
+      md5: 9d8de5f1aff5e4dfdf5a9fa9fa2f35dc.dir
+      size: 58185516
+      nfiles: 8
+    - path: data/reserve.parquet
+      hash: md5
+      md5: 91cd085c8c8e9a20eb5b212620df9531
+      size: 7350323
+    - path: data/test_fixe.parquet
+      hash: md5
+      md5: c87962aade6deacb507f044c8432f476
+      size: 7350065

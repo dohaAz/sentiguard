@@ -1,0 +1,4 @@
+data:
+  seed: 42
+  n_lots: 8
+  holdout_ratio: 0.2
