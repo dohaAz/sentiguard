@@ -222,3 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .venv/
+
+# Rapports générés par les scripts d'évaluation
+reports/

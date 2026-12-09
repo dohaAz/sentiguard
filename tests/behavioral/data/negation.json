@@ -1,0 +1,12 @@
+[
+  {"text": "Ce film n'est pas bon.", "label": 0},
+  {"text": "Je n'ai pas aimé ce film.", "label": 0},
+  {"text": "Les acteurs ne sont pas convaincants.", "label": 0},
+  {"text": "Ce n'est vraiment pas un chef-d'œuvre.", "label": 0},
+  {"text": "Je ne recommande pas ce film.", "label": 0},
+  {"text": "Le scénario n'a rien d'original.", "label": 0},
+  {"text": "Ce film n'est pas mauvais du tout.", "label": 1},
+  {"text": "Je n'ai pas été déçu, bien au contraire.", "label": 1},
+  {"text": "Je ne me suis jamais ennuyé.", "label": 1},
+  {"text": "Ce n'est pas un navet, c'est même très réussi.", "label": 1}
+]

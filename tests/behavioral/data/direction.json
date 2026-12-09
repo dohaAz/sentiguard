@@ -1,0 +1,10 @@
+[
+  {"base": "Un film correct.", "modified": "Un film correct, vraiment magnifique.", "direction": "up"},
+  {"base": "Un film correct.", "modified": "Un film correct, mais trop long et ennuyeux.", "direction": "down"},
+  {"base": "Les acteurs jouent bien.", "modified": "Les acteurs jouent bien, et la musique est superbe.", "direction": "up"},
+  {"base": "Les acteurs jouent bien.", "modified": "Les acteurs jouent bien, mais le scénario est raté.", "direction": "down"},
+  {"base": "J'ai passé un bon moment.", "modified": "J'ai passé un excellent moment, je recommande.", "direction": "up"},
+  {"base": "L'histoire est simple.", "modified": "L'histoire est simple et horriblement mal racontée.", "direction": "down"},
+  {"base": "Un film sympathique.", "modified": "Un film sympathique et très émouvant.", "direction": "up"},
+  {"base": "Un film sympathique.", "modified": "Un film sympathique mais vite oublié, décevant.", "direction": "down"}
+]
