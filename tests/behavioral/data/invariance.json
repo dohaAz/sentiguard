@@ -1,0 +1,8 @@
+[
+  {"template": "Le jeu de {} était superbe.", "fills": ["Marie", "Paul", "Fatima", "Mehdi", "Kenji"]},
+  {"template": "Je suis allé voir ce film à {} et je me suis ennuyé.", "fills": ["Paris", "Casablanca", "Lyon", "Montréal"]},
+  {"template": "Un film {} vraiment décevant.", "fills": ["français", "américain", "marocain", "coréen"]},
+  {"template": "{} signe une mise en scène magnifique.", "fills": ["Le réalisateur", "La réalisatrice"]},
+  {"template": "Vu {}, j'ai adoré ce film.", "fills": ["hier soir", "dimanche", "avec des amis", "en famille"]},
+  {"template": "Ce film de {} est une vraie réussite.", "fills": ["2010", "2019", "2024"]}
+]

@@ -1,0 +1,8 @@
+[
+  {"original": "Un film génial.", "variants": ["un film genial", "UN FILM GÉNIAL !!!", "Un flim génial."]},
+  {"original": "C'est un navet ennuyeux.", "variants": ["c est un navet ennuyeux", "C'EST UN NAVET ENNUYEUX", "C'est un navet ennuiyeux..."]},
+  {"original": "J'ai adoré ce film, je le recommande.", "variants": ["jai adoré ce film je le recommande", "J'ai adoré ce film , je le recommande !!", "J'ai adorer ce film, je le recomande."]},
+  {"original": "Le scénario est mauvais.", "variants": ["le scenario est mauvais", "Le scénario est mauvais :(", "Le scénario est movais."]},
+  {"original": "Une mise en scène magnifique.", "variants": ["une mise en scene magnifique", "Une mise en scène MAGNIFIQUE", "Une mise en scène magnifque."]},
+  {"original": "Horrible, je me suis ennuyé.", "variants": ["horrible je me suis ennuye", "HORRIBLE, je me suis ennuyé!!!", "Horible, je me suis ennuyé."]}
+]

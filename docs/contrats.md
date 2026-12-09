@@ -33,3 +33,19 @@ modèle sklearn ou transformer vers cette interface est faite côté API.
 | `/predict/batch` | POST | `{"texts": ["...", ...]}` (1 à 100) | `{"predictions": [<prediction>, ...]}` |
 
 Texte : 1 à 5000 caractères après suppression des espaces aux extrémités, sinon erreur 422.
+
+## Résultat comportemental (Membre 2 → gate.py de Membre 1)
+
+Commande : `python -m src.evaluation.behavioral --out reports/behavioral.json`
+
+```json
+{
+  "model": "<name>",
+  "pass_rate": {"negation": 0.0-1.0, "invariance": ..., "direction": ..., "robustesse": ...},
+  "n_cases": {"negation": 10, ...},
+  "global": 0.0-1.0
+}
+```
+
+Le score prequential (tâche 2.1, S4) sera ajouté dans un fichier séparé
+`reports/prequential.json`.
