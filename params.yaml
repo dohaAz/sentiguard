@@ -6,3 +6,9 @@ validation:
   min_rows: 1000
   max_duplicate_rate: 0.02
   max_test_overlap_rate: 0.02
+scenarios:
+  seed: 42
+  corrupt_rate: 0.05
+  drift_size: 5000
+  drift_neg_ratio: 0.85
+  drift_typo_rate: 0.15
