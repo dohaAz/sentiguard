@@ -9,3 +9,15 @@ stages:
       - data/lots
       - data/test_fixe.parquet
       - data/reserve.parquet
+  scenarios:
+    cmd: python -m src.data.scenarios
+    deps:
+      - src/data/scenarios.py
+      - data/lots
+      - data/reserve.parquet
+      - data/test_fixe.parquet
+    params:
+      - scenarios
+      - data.holdout_ratio
+    outs:
+      - data/scenarios
