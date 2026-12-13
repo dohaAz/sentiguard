@@ -6,3 +6,13 @@ validation:
   min_rows: 1000
   max_duplicate_rate: 0.02
   max_test_overlap_rate: 0.02
+train:
+  window_size: 2
+  tfidf:
+    ngram_range: [1, 2]
+    min_df: 2
+    max_features: 200000
+  logreg:
+    C: 1.0
+  svm:
+    C: 1.0
