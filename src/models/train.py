@@ -18,6 +18,7 @@ from sklearn.svm import LinearSVC
 
 from src.data.preprocess import PREPROCESS_VERSION, clean_texts
 
+
 def select_lots(lot, strategy, window_size):
     """Numéros des lots utilisés pour entraîner, selon la stratégie."""
     if strategy == "cumulative":
@@ -74,7 +75,9 @@ def dvc_lots_hash():
             outs = yaml.safe_load(f)["stages"]["split"]["outs"]
     except (FileNotFoundError, KeyError):
         return "inconnu"
-    return next((o.get("md5", "inconnu") for o in outs if o["path"] == "data/lots"), "inconnu")
+    return next(
+        (o.get("md5", "inconnu") for o in outs if o["path"] == "data/lots"), "inconnu"
+    )
 
 
 def log_pipeline(pipe):
@@ -83,6 +86,7 @@ def log_pipeline(pipe):
     )
     mlflow.set_tag("model_uri", info.model_uri)
 
+
 def train_one(lot, model_name, strategy, params):
     train = load_train(lot, strategy, params["window_size"])
     holdout = load_holdout(lot)
@@ -90,7 +94,7 @@ def train_one(lot, model_name, strategy, params):
     nom = f"{model_name}-{strategy}-lot{lot:02d}"
 
     mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
-    mlflow.set_experiment("sentiguard")
+    mlflow.set_experiment(os.getenv("MLFLOW_EXPERIMENT", "sentiguard"))
     with mlflow.start_run(run_name=nom):
         mlflow.set_tags(
             {
@@ -101,6 +105,7 @@ def train_one(lot, model_name, strategy, params):
                 "modele": model_name,
                 "git_commit": git_commit(),
                 "dvc_lots_md5": dvc_lots_hash(),
+                "preprocess_version": PREPROCESS_VERSION,
             }
         )
         mlflow.log_params(
@@ -122,14 +127,18 @@ def train_one(lot, model_name, strategy, params):
             {"n_train": len(train), "fit_seconds": fit_seconds, "quick_f1_holdout": f1}
         )
         log_pipeline(pipe)
-    print(f"{nom:28s} {len(train):6d} avis  F1 holdout = {f1:.3f}  ({fit_seconds:.0f} s)")
+    print(
+        f"{nom:28s} {len(train):6d} avis  F1 holdout = {f1:.3f}  ({fit_seconds:.0f} s)"
+    )
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lot", type=int, required=True)
     ap.add_argument("--model", choices=["logreg", "svm", "all"], default="all")
-    ap.add_argument("--strategy", choices=["cumulative", "window", "all"], default="all")
+    ap.add_argument(
+        "--strategy", choices=["cumulative", "window", "all"], default="all"
+    )
     a = ap.parse_args()
 
     with open("params.yaml") as f:
