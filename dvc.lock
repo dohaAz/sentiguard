@@ -27,3 +27,38 @@ stages:
       hash: md5
       md5: c87962aade6deacb507f044c8432f476
       size: 7350065
+  scenarios:
+    cmd: python -m src.data.scenarios
+    deps:
+    - path: data/lots
+      hash: md5
+      md5: 9d8de5f1aff5e4dfdf5a9fa9fa2f35dc.dir
+      size: 58185516
+      nfiles: 8
+    - path: data/reserve.parquet
+      hash: md5
+      md5: 91cd085c8c8e9a20eb5b212620df9531
+      size: 7350323
+    - path: data/test_fixe.parquet
+      hash: md5
+      md5: c87962aade6deacb507f044c8432f476
+      size: 7350065
+    - path: src/data/scenarios.py
+      hash: md5
+      md5: 46b5e0be7e645096567be5aa5afae576
+      size: 3740
+    params:
+      params.yaml:
+        data.holdout_ratio: 0.2
+        scenarios:
+          seed: 42
+          corrupt_rate: 0.05
+          drift_size: 5000
+          drift_neg_ratio: 0.85
+          drift_typo_rate: 0.15
+    outs:
+    - path: data/scenarios
+      hash: md5
+      md5: d594457e60bbdc80e8db48c0b0cdbf81.dir
+      size: 8651340
+      nfiles: 2
