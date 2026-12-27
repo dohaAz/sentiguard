@@ -16,3 +16,9 @@ train:
     C: 1.0
   svm:
     C: 1.0
+scenarios:
+  seed: 42
+  corrupt_rate: 0.05
+  drift_size: 5000
+  drift_neg_ratio: 0.85
+  drift_typo_rate: 0.15
