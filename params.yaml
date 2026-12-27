@@ -12,3 +12,13 @@ scenarios:
   drift_size: 5000
   drift_neg_ratio: 0.85
   drift_typo_rate: 0.15
+transformer:
+  model_name: cmarkea/distilcamembert-base
+  max_length: 256
+  epochs: 1
+  batch_size: 32
+  learning_rate: 5.0e-5
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  window_size: 2
+  seed: 42
