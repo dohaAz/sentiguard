@@ -16,15 +16,17 @@ class SentimentTransformer(mlflow.pyfunc.PythonModel):
         cfg = context.model_config or {}
         self.load(context.artifacts["model_dir"], **cfg)
 
-    def load(self, model_dir, max_length=256, batch_size=64):
+    def load(self, model_dir, max_length=256, predict_batch_size=64, batch_size=None):
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+        if batch_size is not None:  # nom utilisé par les premiers modèles enregistrés
+            predict_batch_size = batch_size
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.tokenizer = AutoTokenizer.from_pretrained(model_dir)
         self.model = AutoModelForSequenceClassification.from_pretrained(model_dir)
         self.model.to(self.device).eval()
-        self.max_length, self.batch_size = max_length, batch_size
+        self.max_length, self.batch_size = max_length, predict_batch_size
         return self
 
     def predict_texts(self, texts):

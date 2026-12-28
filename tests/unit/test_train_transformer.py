@@ -1,6 +1,16 @@
 import numpy as np
 
-from src.models.train_transformer import batches_by_length, select_lots
+from src.models.train_transformer import (
+    batches_by_length,
+    model_requirements,
+    select_lots,
+)
+
+
+def test_model_requirements():
+    reqs = model_requirements(["mlflow", "pandas", "paquet-qui-n-existe-pas"])
+    assert [r.split("==")[0] for r in reqs] == ["mlflow", "pandas"]
+    assert all("+" not in r for r in reqs)
 
 
 def test_select_lots():

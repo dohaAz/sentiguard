@@ -5,6 +5,7 @@ Prévu pour Colab/Kaggle avec GPU. Usage :
 """
 
 import argparse
+import importlib.metadata
 import math
 import os
 import subprocess
@@ -19,6 +20,22 @@ from sklearn.metrics import f1_score
 from src.models.transformer_model import SentimentTransformer
 
 SAVE_DIR = "distilcamembert-model"
+
+# Paquets nécessaires pour recharger et utiliser le modèle (et rien d'autre :
+# sans cette liste, MLflow recopie tout l'environnement Colab).
+MODEL_PACKAGES = ["mlflow", "torch", "transformers", "pandas", "sentencepiece", "protobuf"]
+
+
+def model_requirements(packages=MODEL_PACKAGES):
+    """Versions installées, sans suffixe local (2.14.1+cu130 -> 2.14.1)."""
+    reqs = []
+    for pkg in packages:
+        try:
+            version = importlib.metadata.version(pkg)
+        except importlib.metadata.PackageNotFoundError:
+            continue
+        reqs.append(f"{pkg}=={version.split('+')[0]}")
+    return reqs
 
 
 def select_lots(lot, strategy, window_size):
@@ -174,7 +191,7 @@ def main(argv=None):
         fine_tune(train["text"].tolist(), train["label"].tolist(), p)
         fit_seconds = time.time() - start
 
-        cfg = {"max_length": p["max_length"], "batch_size": 64}
+        cfg = {"max_length": p["max_length"], "predict_batch_size": 64}
         model = SentimentTransformer().load(SAVE_DIR, **cfg)
         pred, _ = model.predict_texts(holdout["text"].tolist())
         f1 = f1_score(holdout["label"], pred, average="macro")
@@ -188,6 +205,7 @@ def main(argv=None):
             artifacts={"model_dir": SAVE_DIR},
             model_config=cfg,
             code_paths=["src"],
+            pip_requirements=model_requirements(),
         )
         mlflow.set_tag("model_uri", info.model_uri)
 
