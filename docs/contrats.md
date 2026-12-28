@@ -29,8 +29,9 @@ modèle sklearn ou transformer vers cette interface est faite côté API.
 4. Labels 0 = négatif, 1 = positif (comme dans les lots).
 5. Chaque modèle est enregistré avec `mlflow.sklearn.log_model` **dans son run**
    (pas dans le Model Registry) par `train.py`.
-6. Chaque run porte un nom lisible, ex. `logreg-cumulative-lot03`, affiché par
-   `/health`. *À confirmer : `run_name` ou tag (et quelle clé).*
+6. Chaque run porte un nom lisible `<modèle>-<stratégie>-lot<NN>`, ex.
+   `logreg-cumulative-lot03` ou `distilcamembert-window-lot01`, à la fois comme
+   `run_name` et dans le tag `nom` (affiché par `/health`).
 
 ## Cycle de vie du modèle (MLflow Model Registry)
 
@@ -49,6 +50,25 @@ L'API sert toujours `models:/sentiguard@champion`.
 Tests comportementaux des candidats : `gate.py` / `evaluate.py` appelle
 `evaluate(model)` de `src/evaluation/behavioral.py` sur chaque candidat.
 *À confirmer : import de la fonction, ou option `--model-uri` du script.*
+
+## Chargement d'un modèle enregistré (MLflow 3)
+
+Depuis MLflow 3, un modèle loggé est un objet à part (*LoggedModel*), lié au run
+mais **pas rangé dans ses artefacts**. Chaque run porte son adresse dans le tag
+`model_uri` (ex. `models:/m-91336737eb0a4e8ebdd5019fefcd436d`).
+
+- ✅ Charger via le tag : `uri = MlflowClient().get_run(run_id).data.tags["model_uri"]`
+- ❌ Ne pas utiliser `runs:/<run_id>/model` : avec DagsHub, le modèle n'est pas trouvé.
+
+Selon la famille du modèle (tag `famille`) :
+
+| Famille | Chargement | Prédiction conforme au contrat |
+|---|---|---|
+| `tfidf` | `mlflow.sklearn.load_model(uri)` | `proba = m.predict_proba(textes)[:, 1]`, `label = proba >= 0.5` |
+| `transformer` | `mlflow.pyfunc.load_model(uri).unwrap_python_model()` | `labels, probas = m.predict_texts(textes)` |
+
+Le modèle transformer embarque son code (`code_paths=["src"]`) et la liste de ses
+dépendances (torch, transformers…), à installer dans l'environnement qui le charge.
 
 ## Environnement
 
