@@ -31,14 +31,17 @@ class TransformerAdapter:
         return list(labels), list(probas)
 
 
-def load_model(run):
-    """Charge le modèle d'un run MLflow et le renvoie prêt à l'emploi."""
-    tags = run.data.tags
-    uri = tags["model_uri"]  # MLflow 3 : jamais runs:/<id>/model (cf. contrat)
-    famille = tags.get("famille", "tfidf")
+def load_adapter(uri, famille, nom):
+    """Charge un modèle depuis une adresse MLflow et l'enveloppe."""
     if famille == "tfidf":
-        return SklearnAdapter(mlflow.sklearn.load_model(uri), tags["nom"])
+        return SklearnAdapter(mlflow.sklearn.load_model(uri), nom)
     if famille == "transformer":
         inner = mlflow.pyfunc.load_model(uri).unwrap_python_model()
-        return TransformerAdapter(inner, tags["nom"])
+        return TransformerAdapter(inner, nom)
     raise ValueError(f"Famille de modèle inconnue : {famille}")
+
+
+def load_model(run):
+    """Charge le modèle d'un run MLflow (adresse lue dans l'étiquette model_uri)."""
+    tags = run.data.tags
+    return load_adapter(tags["model_uri"], tags.get("famille", "tfidf"), tags["nom"])

@@ -225,6 +225,7 @@ __marimo__/
 
 # Rapports générés par les scripts d'évaluation
 reports/
+*.db
 
 mlflow.db
 mlruns/
