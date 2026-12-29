@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+.dvc/cache
+.ruff_cache
+.pytest_cache
+data/
+reports/
+mlruns/
+mlflow.db
+notebooks/
+tests/
+ui/
+**/__pycache__
+*.parquet

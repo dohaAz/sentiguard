@@ -80,7 +80,7 @@ dépendances (torch, transformers…), à installer dans l'environnement qui le 
 
 | Route | Méthode | Entrée | Sortie |
 |---|---|---|---|
-| `/health` | GET | — | `{"status": "ok", "model": "<name>"}` |
+| `/health` | GET | — | `{"status": "ok", "model": "<name>", "version": "<commit>"}` |
 | `/predict` | POST | `{"text": "..."}` | `{"label": 0/1, "sentiment": "negatif"/"positif", "proba": float}` |
 | `/predict/batch` | POST | `{"texts": ["...", ...]}` (1 à 100) | `{"predictions": [<prediction>, ...]}` |
 
