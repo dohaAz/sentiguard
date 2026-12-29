@@ -52,7 +52,8 @@ jobs:
 
       - name: Render pas encore configuré
         if: env.RENDER_DEPLOY_HOOK == '' || env.RENDER_URL == ''
-        run: echo "::warning::Image poussée sur GHCR, mais RENDER_DEPLOY_HOOK / RENDER_URL ne sont pas définis : déploiement ignoré."
+        run: |
+          echo "::warning::Image poussée sur GHCR, mais RENDER_DEPLOY_HOOK / RENDER_URL ne sont pas définis : déploiement ignoré."
 
       - uses: actions/setup-python@v5
         if: env.RENDER_DEPLOY_HOOK != '' && env.RENDER_URL != ''
