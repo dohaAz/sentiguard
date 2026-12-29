@@ -22,6 +22,16 @@ scenarios:
   drift_size: 5000
   drift_neg_ratio: 0.85
   drift_typo_rate: 0.15
+
+gate:
+  f1_min: 0.85              # seuil absolu : F1 macro sur le holdout du lot
+  margin: 0.01              # gain minimal sur le champion (≈ 2 fois le bruit du holdout)
+  max_test_regression: 0.01 # perte maximale tolérée sur le test fixe
+  behavioral_min:           # taux minimal par famille de tests comportementaux
+    negation: 0.4
+    invariance: 0.8
+    direction: 0.8
+    robustesse: 0.7
 transformer:
   model_name: cmarkea/distilcamembert-base
   max_length: 256
