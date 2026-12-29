@@ -28,3 +28,4 @@ class BatchResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: str
     model: str
+    version: str = Field(description="Commit de l'image déployée ('dev' en local)")

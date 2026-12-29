@@ -1,3 +1,4 @@
+import os
 from typing import Annotated
 
 from fastapi import Depends, FastAPI
@@ -34,7 +35,9 @@ def to_predictions(model: SentimentModel, texts: list[str]) -> list[Prediction]:
 
 @app.get("/health", response_model=HealthResponse)
 def health(model: Model):
-    return HealthResponse(status="ok", model=model.name)
+    return HealthResponse(
+        status="ok", model=model.name, version=os.getenv("APP_VERSION", "dev")
+    )
 
 
 @app.post("/predict", response_model=Prediction)

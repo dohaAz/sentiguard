@@ -32,3 +32,13 @@ gate:
     invariance: 0.8
     direction: 0.8
     robustesse: 0.7
+transformer:
+  model_name: cmarkea/distilcamembert-base
+  max_length: 256
+  epochs: 1
+  batch_size: 32
+  learning_rate: 5.0e-5
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  window_size: 2
+  seed: 42
